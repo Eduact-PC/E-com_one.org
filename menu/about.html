@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us – G One Coffee</title>
+    <meta name="description"
+        content="Discover the story behind G One Coffee — from a humble dream to Siem Reap's most beloved coffee destination.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-bg: #FDF8F1;
+            --secondary-bg: #2B1B12;
+            --accent: #E6B97E;
+            --accent-dark: #d4a86d;
+            --text-dark: #2B1B12;
+            --text-light: #6D5D54;
+            --white: #FFFFFF;
+            --cream: #f5e6c8;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--primary-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ── Header ── */
+        header {
+            background-color: var(--secondary-bg);
+            padding: 18px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--white);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li { margin: 0 15px; }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #E6B97E;
+            font-weight: 400;
+            transition: color 0.3s;
+            font-size: 15px;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active { color: var(--white); }
+
+        .nav-btns {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .btn-text {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .btn-text:hover { color: var(--accent); }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: var(--secondary-bg);
+            padding: 10px 24px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            display: inline-block;
+            transition: background-color 0.3s, transform 0.2s;
+            border: none;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-dark);
+            transform: translateY(-2px);
+        }
+
+        /* ── Page Banner ── */
+        .page-banner {
+            background: linear-gradient(rgba(27,14,5,0.80), rgba(27,14,5,0.80)),
+                url('https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=1400&q=80') center/cover no-repeat;
+            padding: 100px 0 80px;
+            text-align: center;
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-banner::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 60px;
+            background: linear-gradient(transparent, var(--primary-bg));
+        }
+
+        .page-banner .breadcrumb {
+            font-size: 13px;
+            color: rgba(255,255,255,0.55);
+            margin-bottom: 18px;
+            letter-spacing: 0.5px;
+        }
+
+        .page-banner .breadcrumb a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .page-banner h1 {
+            font-size: 58px;
+            margin-bottom: 16px;
+            letter-spacing: 1px;
+        }
+
+        .page-banner .tagline {
+            font-size: 16px;
+            opacity: 0.78;
+            font-style: italic;
+            max-width: 500px;
+            margin: 0 auto;
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* ── Intro Section ── */
+        .intro-section {
+            padding: 90px 0 60px;
+        }
+
+        .intro-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 70px;
+            align-items: center;
+        }
+
+        .intro-text .label {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 14px;
+            display: block;
+        }
+
+        .intro-text h2 {
+            font-size: 40px;
+            line-height: 1.25;
+            margin-bottom: 22px;
+            color: var(--text-dark);
+        }
+
+        .intro-text h2 em {
+            color: var(--accent);
+            font-style: italic;
+        }
+
+        .intro-text p {
+            color: var(--text-light);
+            font-size: 15px;
+            line-height: 1.9;
+            margin-bottom: 18px;
+        }
+
+        .intro-stats {
+            display: flex;
+            gap: 36px;
+            margin-top: 36px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-item .stat-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 40px;
+            font-weight: 700;
+            color: var(--accent);
+            line-height: 1;
+            display: block;
+        }
+
+        .stat-item .stat-label {
+            font-size: 12px;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 6px;
+        }
+
+        .intro-image-wrap {
+            position: relative;
+        }
+
+        .intro-image-wrap img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(43,27,18,0.18);
+        }
+
+        .intro-badge {
+            position: absolute;
+            bottom: -24px;
+            left: -24px;
+            background: var(--secondary-bg);
+            border: 3px solid var(--accent);
+            border-radius: 20px;
+            padding: 20px 26px;
+            text-align: center;
+            color: var(--white);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+        }
+
+        .intro-badge .year {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            font-weight: 700;
+            color: var(--accent);
+            line-height: 1;
+        }
+
+        .intro-badge .year-label {
+            font-size: 12px;
+            color: rgba(255,255,255,0.65);
+            letter-spacing: 1px;
+        }
+
+        /* ── Timeline ── */
+        .timeline-section {
+            background-color: var(--secondary-bg);
+            padding: 90px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .timeline-section::before {
+            content: '☕';
+            position: absolute;
+            font-size: 300px;
+            opacity: 0.03;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+        }
+
+        .timeline-section .section-title {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+
+        .timeline-section .section-title .label {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            display: block;
+            margin-bottom: 14px;
+        }
+
+        .timeline-section .section-title h2 {
+            font-size: 38px;
+            color: var(--white);
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, transparent, var(--accent), transparent);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 40px;
+            margin-bottom: 60px;
+            position: relative;
+            align-items: flex-start;
+        }
+
+        .timeline-item:last-child { margin-bottom: 0; }
+
+        .timeline-item:nth-child(odd) {
+            flex-direction: row;
+        }
+
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-card {
+            flex: 1;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(230,185,126,0.2);
+            border-radius: 20px;
+            padding: 28px 30px;
+            backdrop-filter: blur(6px);
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .timeline-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(230,185,126,0.5);
+        }
+
+        .timeline-year {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+
+        .timeline-card h3 {
+            font-size: 20px;
+            color: var(--white);
+            margin-bottom: 10px;
+        }
+
+        .timeline-card p {
+            font-size: 14px;
+            color: rgba(255,255,255,0.65);
+            line-height: 1.8;
+        }
+
+        .timeline-dot {
+            width: 18px;
+            height: 18px;
+            background: var(--accent);
+            border-radius: 50%;
+            border: 3px solid var(--secondary-bg);
+            box-shadow: 0 0 0 3px var(--accent);
+            flex-shrink: 0;
+            margin-top: 30px;
+        }
+
+        .timeline-spacer { flex: 1; }
+
+        /* ── Values Section ── */
+        .values-section {
+            padding: 90px 0;
+            background: var(--primary-bg);
+        }
+
+        .values-section .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .values-section .label {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            display: block;
+            margin-bottom: 14px;
+        }
+
+        .values-section h2 {
+            font-size: 38px;
+            color: var(--text-dark);
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .value-card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 36px 30px;
+            border: 1px solid #F0E6D2;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .value-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(43,27,18,0.1);
+        }
+
+        .value-icon {
+            width: 72px;
+            height: 72px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 22px;
+            font-size: 28px;
+            color: var(--secondary-bg);
+            box-shadow: 0 8px 24px rgba(230,185,126,0.35);
+        }
+
+        .value-card h3 {
+            font-size: 22px;
+            margin-bottom: 12px;
+            color: var(--text-dark);
+        }
+
+        .value-card p {
+            font-size: 14px;
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+
+        /* ── Team Section ── */
+        .team-section {
+            padding: 90px 0;
+            background: #FFF9F1;
+        }
+
+        .team-section .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .team-section .label {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            display: block;
+            margin-bottom: 14px;
+        }
+
+        .team-section h2 {
+            font-size: 38px;
+            color: var(--text-dark);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .team-card {
+            background: #fff;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid #F0E6D2;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .team-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(43,27,18,0.1);
+        }
+
+        .team-card-img {
+            height: 240px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .team-card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .team-card:hover .team-card-img img {
+            transform: scale(1.07);
+        }
+
+        .team-card-body {
+            padding: 24px 20px;
+        }
+
+        .team-card-body h3 {
+            font-size: 22px;
+            margin-bottom: 4px;
+            color: var(--text-dark);
+        }
+
+        .team-card-body .role {
+            font-size: 13px;
+            color: var(--accent);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .team-card-body p {
+            font-size: 13px;
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        /* ── CTA Banner ── */
+        .cta-section {
+            background: linear-gradient(135deg, var(--secondary-bg) 0%, #1a0e08 100%);
+            padding: 90px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -100px; left: 50%;
+            transform: translateX(-50%);
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(230,185,126,0.1) 0%, transparent 65%);
+            pointer-events: none;
+        }
+
+        .cta-section h2 {
+            font-size: 42px;
+            color: var(--white);
+            margin-bottom: 16px;
+        }
+
+        .cta-section h2 em {
+            color: var(--accent);
+            font-style: italic;
+        }
+
+        .cta-section p {
+            font-size: 16px;
+            color: rgba(255,255,255,0.65);
+            max-width: 500px;
+            margin: 0 auto 36px;
+            line-height: 1.8;
+        }
+
+        .cta-btns {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--accent);
+            border: 2px solid var(--accent);
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .btn-outline:hover {
+            background: var(--accent);
+            color: var(--secondary-bg);
+        }
+
+        /* ── Footer ── */
+        footer {
+            background-color: var(--secondary-bg);
+            color: var(--white);
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 50px;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand p {
+            opacity: 0.7;
+            font-size: 14px;
+            margin-top: 14px;
+        }
+
+        .footer-links h4 {
+            margin-bottom: 24px;
+            font-size: 18px;
+            color: #E6B97E;
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+
+        .footer-links ul { list-style: none; }
+
+        .footer-links li { margin-bottom: 18px; }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.85);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover { color: var(--accent); }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 13px;
+            opacity: 0.5;
+        }
+
+        /* ── Responsive ── */
+        @media (max-width: 900px) {
+            .intro-grid { grid-template-columns: 1fr; }
+            .intro-image-wrap { order: -1; }
+            .intro-image-wrap img { height: 350px; }
+            .intro-badge { bottom: -20px; left: 10px; }
+            .values-grid { grid-template-columns: 1fr 1fr; }
+            .team-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links, .nav-btns { display: none; }
+            .page-banner h1 { font-size: 36px; }
+            .timeline::before { left: 20px; }
+            .timeline-item, .timeline-item:nth-child(even) { flex-direction: column; padding-left: 50px; }
+            .timeline-dot { position: absolute; left: 11px; top: 28px; }
+            .timeline-spacer { display: none; }
+            .values-grid, .team-grid { grid-template-columns: 1fr; }
+            .footer-content { grid-template-columns: 1fr; gap: 30px; }
+            .cta-btns { flex-direction: column; align-items: center; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">G One Coffee</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="drink.html">Menu</a></li>
+                <li><a href="about.html" class="active">About Us</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+            <div class="nav-btns" id="navBtns">
+                <a href="login.html" class="btn-text">Sign In</a>
+                <a href="login.html" class="btn-primary">Sign Up</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Page Banner -->
+    <section class="page-banner">
+        <div class="breadcrumb"><a href="../index.html">Home</a> &rsaquo; About Us</div>
+        <h1>Our Story</h1>
+        <p class="tagline">"Every great cup starts with a story worth telling."</p>
+    </section>
+
+    <!-- Intro / Story Section -->
+    <section class="intro-section">
+        <div class="container">
+            <div class="intro-grid">
+                <div class="intro-text">
+                    <span class="label">Who We Are</span>
+                    <h2>Born From a Passion for <em>Perfect Coffee</em></h2>
+                    <p>
+                        G One Coffee was born in 2015 in the heart of Siem Reap, Cambodia — a city full of culture, warmth, and vibrant energy. 
+                        What started as a tiny corner café with three tables and one espresso machine has grown into one of Siem Reap's most beloved coffee destinations.
+                    </p>
+                    <p>
+                        Our founder, Sophea Kean, spent years traveling across Southeast Asia tasting coffees, learning from local farmers, and studying the craft of specialty brewing. 
+                        She brought those lessons home and built G One Coffee around one simple belief: <strong>great coffee should be accessible to everyone.</strong>
+                    </p>
+                    <p>
+                        Today, we source our beans directly from small farms in the Cambodian highlands and neighboring regions, roast them in-house, and serve every cup with care and intention.
+                    </p>
+                    <div class="intro-stats">
+                        <div class="stat-item">
+                            <span class="stat-num">10+</span>
+                            <span class="stat-label">Years Open</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-num">50K+</span>
+                            <span class="stat-label">Happy Guests</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-num">30+</span>
+                            <span class="stat-label">Menu Items</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="intro-image-wrap">
+                    <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=800&q=80" alt="Inside G One Coffee shop">
+                    <div class="intro-badge">
+                        <div class="year">2015</div>
+                        <div class="year-label">Est. in Siem Reap</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline / History Section -->
+    <section class="timeline-section">
+        <div class="container">
+            <div class="section-title">
+                <span class="label">Our Journey</span>
+                <h2>A Decade of Coffee &amp; Community</h2>
+            </div>
+
+            <div class="timeline">
+
+                <div class="timeline-item">
+                    <div class="timeline-card">
+                        <div class="timeline-year">2015</div>
+                        <h3>The First Cup</h3>
+                        <p>Sophea opens a tiny corner café on Street 26, Pub Street Area, with just three tables and a secondhand Italian espresso machine. Locals call it "the little place with the big coffee."</p>
+                    </div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-spacer"></div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-spacer"></div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <div class="timeline-year">2017</div>
+                        <h3>Growing the Menu</h3>
+                        <p>Encouraged by loyal customers, we expanded our menu to include handcrafted teas, fresh pastries, and our signature Honey Caramel Latte — which instantly became a fan favourite.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-card">
+                        <div class="timeline-year">2019</div>
+                        <h3>Direct Farm Sourcing</h3>
+                        <p>We partnered directly with three family-owned coffee farms in the Mondulkiri and Ratanakiri provinces of Cambodia, ensuring fair prices for farmers and the freshest beans for our guests.</p>
+                    </div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-spacer"></div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-spacer"></div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <div class="timeline-year">2021</div>
+                        <h3>Survived &amp; Thrived</h3>
+                        <p>Like many small businesses, the pandemic tested us. Thanks to our community — who ordered deliveries, bought beans to brew at home, and sent messages of support — we survived and emerged stronger than ever.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-card">
+                        <div class="timeline-year">2023</div>
+                        <h3>Renovation &amp; Recognition</h3>
+                        <p>We renovated our space into a cozy 40-seat café and were featured in TripAdvisor's "Top 10 Cafés in Siem Reap." Our barista team won a regional latte art competition, putting G One Coffee on the map.</p>
+                    </div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-spacer"></div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-spacer"></div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <div class="timeline-year">2025</div>
+                        <h3>Today &amp; Beyond</h3>
+                        <p>A decade in, we're still pouring with passion. We've served over 50,000 guests, launched our online ordering system, and are working on opening a second location by 2026 — all while staying true to our roots.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="values-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="label">What We Stand For</span>
+                <h2>Our Core Values</h2>
+            </div>
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon"><i class="fas fa-seedling"></i></div>
+                    <h3>Sustainability</h3>
+                    <p>We use biodegradable packaging, compost our coffee grounds, and support eco-friendly farming practices with every order placed.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon"><i class="fas fa-heart"></i></div>
+                    <h3>Community First</h3>
+                    <p>G One Coffee is a neighbourhood gathering spot. We host open-mic nights, art exhibitions, and local events to keep our community close.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon"><i class="fas fa-award"></i></div>
+                    <h3>Uncompromising Quality</h3>
+                    <p>From bean to cup, every step is handled with precision. We cup-test every new batch and train our baristas to international standards.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon"><i class="fas fa-handshake"></i></div>
+                    <h3>Fair Trade</h3>
+                    <p>We pay our farmers above market price, visit their farms in person, and build long-term relationships built on trust and respect.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon"><i class="fas fa-mug-hot"></i></div>
+                    <h3>Craft &amp; Tradition</h3>
+                    <p>Inspired by Cambodian coffee culture, we blend time-honoured techniques with modern specialty coffee methods for something uniquely ours.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon"><i class="fas fa-smile-beam"></i></div>
+                    <h3>Genuine Hospitality</h3>
+                    <p>We believe every guest deserves to feel at home. Our team is trained to greet, remember, and genuinely care for every person who walks through our door.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="label">The People Behind the Brew</span>
+                <h2>Meet Our Team</h2>
+            </div>
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="team-card-img">
+                        <img src="../assets/images/Founder.jpg" alt="KOMNITH – Founder">
+                    </div>
+                    <div class="team-card-body">
+                        <h3>KOMNITH</h3>
+                        <div class="role">Founder &amp; Head Roaster</div>
+                        <p>With 15 years of coffee experience, Sophea is the visionary behind G One Coffee. She selects every bean personally and sets the standard for quality.</p>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-card-img">
+                        <img src="../assets/images/ass.jpg" alt="HONGLY Assistant">
+                    </div>
+                    <div class="team-card-body">
+                        <h3>HONGLY</h3>
+                        <div class="role">Assistant</div>
+                        <p>Regional latte art champion and espresso nerd. Dara trains the team and experiments with new recipes to keep the menu exciting and seasonal.</p>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-card-img">
+                        <img src="../assets/images/viz.jpg" alt="Vizeth – Pastry Chef">
+                    </div>
+                    <div class="team-card-body">
+                        <h3>Vizeth</h3>
+                        <div class="role">Pastry Chef</div>
+                        <p>Lina brings sweetness to the menu. Her chocolate croissants and almond tarts are made fresh every morning and sell out before noon.</p>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-card-img">
+                        <img src="../assets/images/Founder.jpg" alt="KOMNITH – Founder">
+                    </div>
+                    <div class="team-card-body">
+                        <h3>KOMNITH</h3>
+                        <div class="role">Founder &amp; Head Roaster</div>
+                        <p>With 15 years of coffee experience, Sophea is the visionary behind G One Coffee. She selects every bean personally and sets the standard for quality.</p>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-card-img">
+                        <img src="../assets/images/ass.jpg" alt="HONGLY Assistant">
+                    </div>
+                    <div class="team-card-body">
+                        <h3>HONGLY</h3>
+                        <div class="role">Assistant</div>
+                        <p>Regional latte art champion and espresso nerd. Dara trains the team and experiments with new recipes to keep the menu exciting and seasonal.</p>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-card-img">
+                        <img src="../assets/images/viz.jpg" alt="Vizeth – Pastry Chef">
+                    </div>
+                    <div class="team-card-body">
+                        <h3>Vizeth</h3>
+                        <div class="role">Pastry Chef</div>
+                        <p>Lina brings sweetness to the menu. Her chocolate croissants and almond tarts are made fresh every morning and sell out before noon.</p>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-card-img">
+                        <img src="../assets/images/Founder.jpg" alt="KOMNITH – Founder">
+                    </div>
+                    <div class="team-card-body">
+                        <h3>KOMNITH</h3>
+                        <div class="role">Founder &amp; Head Roaster</div>
+                        <p>With 15 years of coffee experience, Sophea is the visionary behind G One Coffee. She selects every bean personally and sets the standard for quality.</p>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-card-img">
+                        <img src="../assets/images/ass.jpg" alt="HONGLY Assistant">
+                    </div>
+                    <div class="team-card-body">
+                        <h3>HONGLY</h3>
+                        <div class="role">Assistant</div>
+                        <p>Regional latte art champion and espresso nerd. Dara trains the team and experiments with new recipes to keep the menu exciting and seasonal.</p>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-card-img">
+                        <img src="../assets/images/viz.jpg" alt="Vizeth – Pastry Chef">
+                    </div>
+                    <div class="team-card-body">
+                        <h3>Vizeth</h3>
+                        <div class="role">Pastry Chef</div>
+                        <p>Lina brings sweetness to the menu. Her chocolate croissants and almond tarts are made fresh every morning and sell out before noon.</p>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-card-img">
+                        <img src="../assets/images/Founder.jpg" alt="KOMNITH – Founder">
+                    </div>
+                    <div class="team-card-body">
+                        <h3>KOMNITH</h3>
+                        <div class="role">Founder &amp; Head Roaster</div>
+                        <p>With 15 years of coffee experience, Sophea is the visionary behind G One Coffee. She selects every bean personally and sets the standard for quality.</p>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-card-img">
+                        <img src="../assets/images/ass.jpg" alt="HONGLY Assistant">
+                    </div>
+                    <div class="team-card-body">
+                        <h3>HONGLY</h3>
+                        <div class="role">Assistant</div>
+                        <p>Regional latte art champion and espresso nerd. Dara trains the team and experiments with new recipes to keep the menu exciting and seasonal.</p>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-card-img">
+                        <img src="../assets/images/viz.jpg" alt="Vizeth – Pastry Chef">
+                    </div>
+                    <div class="team-card-body">
+                        <h3>Vizeth</h3>
+                        <div class="role">Pastry Chef</div>
+                        <p>Lina brings sweetness to the menu. Her chocolate croissants and almond tarts are made fresh every morning and sell out before noon.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Come Visit Us <em>In Person</em></h2>
+            <p>The best way to experience G One Coffee is over a warm cup in our cozy café. We'd love to see you and share a story over coffee.</p>
+            <div class="cta-btns">
+                <a href="../index.html#menu" class="btn-primary">Explore Our Menu</a>
+                <a href="contact.html" class="btn-outline">Find Us</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <h3 style="color: #E6B97E; font-family: 'Playfair Display', serif; font-size: 28px; margin-bottom: 24px; font-weight: 700; letter-spacing: 0.5px;">
+                    G One Coffee</h3>
+                <div style="color: #fff; font-size: 15px; line-height: 1.8;">
+                    <div style="margin-bottom: 4px;">Street 26, Pub Street Area, Siem Reap</div>
+                    <div style="margin-bottom: 4px;">Mon-Fri: 7am - 9pm</div>
+                    <div>Sat-Sun: 8am - 10pm</div>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>About</h4>
+                <ul>
+                    <li><a href="drink.html">Menu</a></li>
+                    <li><a href="#">Features</a></li>
+                    <li><a href="#">News</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">How we work</a></li>
+                    <li><a href="#">Terms of service</a></li>
+                    <li><a href="#">Pricing</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="#">Street 26, Pub Street Area, Siem Reap</a></li>
+                    <li><a href="tel:0123456789">0123456789</a></li>
+                    <li><a href="mailto:Gonecoffee@info.com">Gonecoffee@info.com</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom container">
+            <p>&copy; 2026 G One Coffee. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Nav auth state
+        const user = JSON.parse(localStorage.getItem('bs_user') || 'null');
+        if (user) {
+            document.getElementById('navBtns').innerHTML = `
+                <span style="color:rgba(255,255,255,0.8);font-size:14px">Hi, <strong style="color:#E6B97E">${user.name.split(' ')[0]}</strong></span>
+                <button class="btn-primary" onclick="signOut()">Sign Out</button>`;
+        }
+        function signOut() {
+            localStorage.removeItem('bs_user');
+            location.reload();
+        }
+    </script>
+
+</body>
+</html>

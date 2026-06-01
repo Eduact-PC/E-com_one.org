@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>G One Coffee</title>
+    <!-- <link rel="stylesheet" href="style.css"> -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="css/style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">G One Coffee</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="menu/about.html">About Us</a></li>
+                <li><a href="menu/contact.html">Contact Us</a></li>
+            </ul>
+            <!-- Cart Icon -->
+            <button class="cart-icon-btn" id="cart-icon-btn" aria-label="Open Cart">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="cart-badge" id="cart-badge">0</span>
+            </button>
+            <div class="nav-btns" id="nav-auth">
+                <!-- Populated by script.js based on login state -->
+            </div>
+            <!-- Hamburger (mobile / tablet) -->
+            <button class="hamburger" id="hamburger-btn" aria-label="Open Navigation" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+
+        <div class="container hero-content">
+            <p class="hero-subtitle">We've got your morning covered with</p>
+            <h1 class="hero-title">Coffee</h1>
+            <p class="hero-description">It is best to start your day with a cup of coffee. Discover the best flavours
+                coffee you will ever have. We provide the best for our customers.</p>
+            <a href="#menu" class="btn-primary">Order Now</a>
+        </div>
+    </section>
+
+    <section id="menu" class="menu container">
+        <div class="section-header scroll-reveal reveal-left">
+            <h2>Enjoy a new menu of coffee style</h2>
+            <p>Explore all flavours of coffee with us. There is always a new cup worth experiencing</p>
+        </div>
+        <div class="menu-grid">
+            <div class="menu-card scroll-reveal delay-100 product-preview" data-img="assets/images/menu1.jpg"
+                data-name="Cappuccino"
+                data-desc="A classic Italian espresso-based drink with equal parts espresso, steamed milk, and velvety milk foam. Rich, smooth, and perfectly balanced."
+                data-price="4.50">
+                <img src="assets/images/menu1.jpg" alt="Cappuccino">
+                <h3>Cappuccino</h3>
+                <p>Coffee 50% | Milk 50%</p>
+                <div class="card-footer">
+                    <span class="price">$4.50</span>
+                    <button class="btn-primary order-now-btn" data-item="Cappuccino" data-price="4.50">Order
+                        Now</button>
+                </div>
+            </div>
+            <div class="menu-card scroll-reveal delay-200 product-preview" data-img="assets/images/menu2.jpg"
+                data-name="Chai Latte"
+                data-desc="A warming blend of black tea infused with aromatic spices — cinnamon, cardamom, ginger, and cloves — blended with steamed milk for a cozy, creamy treat."
+                data-price="4.50">
+                <img src="assets/images/menu2.jpg" alt="Chai Latte">
+                <h3>Chai Latte</h3>
+                <p>Coffee 50% | Milk 50%</p>
+                <div class="card-footer">
+                    <span class="price">$4.50</span>
+                    <button class="btn-primary order-now-btn" data-item="Chai Latte" data-price="4.50">Order
+                        Now</button>
+                </div>
+            </div>
+            <div class="menu-card scroll-reveal delay-300 product-preview" data-img="assets/images/menu3.jpg"
+                data-name="Macchiato"
+                data-desc="Bold espresso 'stained' with a dollop of foamed milk. The perfect pick-me-up for those who love intense coffee flavor with just a touch of sweetness."
+                data-price="4.50">
+                <img src="assets/images/menu3.jpg" alt="Macchiato">
+                <h3>Macchiato</h3>
+                <p>Coffee 50% | Milk 50%</p>
+                <div class="card-footer">
+                    <span class="price">$4.50</span>
+                    <button class="btn-primary order-now-btn" data-item="Macchiato" data-price="4.50">Order Now</button>
+                </div>
+            </div>
+            <div class="menu-card scroll-reveal delay-400 product-preview" data-img="assets/images/menu4.jpg"
+                data-name="Expresso"
+                data-desc="Pure, concentrated coffee brewed under high pressure. A bold and aromatic single or double shot that delivers the full depth of our premium beans."
+                data-price="4.50">
+                <img src="assets/images/menu4.jpg" alt="Expresso">
+                <h3>Expresso</h3>
+                <p>Coffee 50% | Milk 50%</p>
+                <div class="card-footer">
+                    <span class="price">$4.50</span>
+                    <button class="btn-primary order-now-btn" data-item="Expresso" data-price="4.50">Order Now</button>
+                </div>
+            </div>
+        </div>
+        <div class="all-menu">
+            <a href="menu/drink.html" class="btn-primary">View All Drinks</a>
+        </div>
+
+        <!-- Popular Drinks -->
+        <div class="popular-drinks">
+            <div class="section-header scroll-reveal reveal-right" style="margin-top: 60px;">
+                <h2>Popular Drinks</h2>
+                <p>Our most-loved beverages — refreshing, vibrant, and crafted with care</p>
+            </div>
+            <div class="popular-grid">
+
+                <!-- Card 1 -->
+                <div class="popular-card scroll-reveal delay-100 product-preview"
+                    data-img="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=600&auto=format&fit=crop"
+                    data-name="Lameon Tea"
+                    data-desc="Creamy oat milk blended with premium ceremonial-grade matcha over ice. A refreshing, earthy drink with a smooth finish — our best seller for a reason."
+                    data-price="6.50">
+                    <div class="popular-card-img">
+                        <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=600&auto=format&fit=crop"
+                            alt="Iced Matcha Latte">
+                        <span class="popular-badge"> Best Seller</span>
+                    </div>
+                    <div class="popular-card-body">
+                        <div class="popular-stars">★★★★★</div>
+                        <h3>lameon tea</h3>
+                        <p>Creamy oat milk blended with premium ceremonial-grade matcha over ice.</p>
+                        <div class="popular-card-footer">
+                            <span class="price">$6.50</span>
+                            <button class="btn-primary order-now-btn" data-item="Iced Matcha Latte"
+                                data-price="6.50">Order Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="popular-card scroll-reveal delay-200 product-preview" data-img="assets/images/hot Capo.jfif"
+                    data-name="Hot Capo"
+                    data-desc="Our signature hot cappuccino made with double-shot espresso and silky steamed milk. Topped with a rich, velvety foam that melts on your tongue."
+                    data-price="7.00">
+                    <div class="popular-card-img">
+                        <img src="assets/images/hot Capo.jfif" alt="Berry Blast Smoothie">
+                        <span class="popular-badge"> Trending</span>
+                    </div>
+                    <div class="popular-card-body">
+                        <div class="popular-stars">★★★★★</div>
+                        <h3>hot Capo</h3>
+                        <p>Mixed berries, banana, and yogurt blended into a thick & fruity treat.</p>
+                        <div class="popular-card-footer">
+                            <span class="price">$7.00</span>
+                            <button class="btn-primary order-now-btn" data-item="Berry Blast Smoothie"
+                                data-price="7.00">Order Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="popular-card scroll-reveal delay-300 product-preview" data-img="assets/images/tea.jfif"
+                    data-name="Honey Tea"
+                    data-desc="Golden honey drizzled into freshly brewed oolong tea, served warm or iced. A naturally sweet, soothing blend that calms and refreshes."
+                    data-price="6.00">
+                    <div class="popular-card-img">
+                        <img src="assets/images/tea.jfif" alt="Mango Tango">
+                        <span class="popular-badge"> Fan Fav</span>
+                    </div>
+                    <div class="popular-card-body">
+                        <div class="popular-stars">★★★★☆</div>
+                        <h3>Honey Tea </h3>
+                        <p>Tropical mango nectar with a hint of chili lime — sweet, tangy & bold.</p>
+                        <div class="popular-card-footer">
+                            <span class="price">$6.00</span>
+                            <button class="btn-primary order-now-btn" data-item="Mango Tango" data-price="6.00">Order
+                                Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="popular-card scroll-reveal delay-400 product-preview" data-img="assets/images/pastry.jfif"
+                    data-name="Chocolate Pastry"
+                    data-desc="Buttery, flaky pastry filled with rich Belgian chocolate ganache and dusted with cocoa powder. Freshly baked daily — best enjoyed with a hot coffee."
+                    data-price="5.50">
+                    <div class="popular-card-img">
+                        <img src="assets/images/pastry.jfif" alt="Lavender Lemonade">
+                        <span class="popular-badge"> New</span>
+                    </div>
+                    <div class="popular-card-body">
+                        <div class="popular-stars">★★★★★</div>
+                        <h3>chocolate pastry</h3>
+                        <p>Freshly squeezed lemon juice with house-made lavender syrup & sparkling water.</p>
+                        <div class="popular-card-footer">
+                            <span class="price">$5.50</span>
+                            <button class="btn-primary order-now-btn" data-item="Lavender Lemonade"
+                                data-price="5.50">Order Now</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="features container">
+        <div class="section-header scroll-reveal reveal-left">
+            <h2>Why are we different?</h2>
+            <p>We don't just make your coffee, we make your day!</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card scroll-reveal delay-100">
+                <div class="feature-icon"><i class="fas fa-seedling"></i></div>
+                <h3>Supreme Beans</h3>
+                <p>Beans that provides great taste</p>
+            </div>
+            <div class="feature-card scroll-reveal delay-200">
+                <div class="feature-icon"><i class="fas fa-trophy"></i></div>
+                <h3>High Quality</h3>
+                <p>We provide the highest quality</p>
+            </div>
+            <div class="feature-card scroll-reveal delay-300">
+                <div class="feature-icon"><i class="fas fa-coffee"></i></div>
+                <h3>Extraordinary</h3>
+                <p>Coffee like you have never tasted</p>
+            </div>
+            <div class="feature-card scroll-reveal delay-400">
+                <div class="feature-icon"><i class="fas fa-coins"></i></div>
+                <h3>Affordable Price</h3>
+                <p>Our Coffee prices are easy to afford</p>
+            </div>
+        </div>
+        <!-- <div class="features-cta">
+            <p>Great ideas start with great coffee. Lets help you achieve that</p>
+            <h3>Get started today.</h3>
+            <a href="#" class="btn-primary">Join Us</a>
+        </div> -->
+    </section>
+
+    <!-- Highlights & Attractions Slider -->
+     <!-- <section id="ha" class="ha-slider-section">
+        <div class="container">
+            <div class="section-header scroll-reveal">
+                <h2>Highlights &amp; Attractions</h2>
+                <p>Discover the world's most beautiful destinations, one slide at a time</p>
+            </div>
+        </div>
+        <div class="ha-wrapper scroll-reveal delay-100">
+            <div class="ha-slide" id="haSlide">
+                <div class="ha-item active" style="background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&auto=format&fit=crop');">
+                    <div class="ha-content">
+                        <div class="ha-name">Beach</div>
+                        <button class="ha-btn">See More</button>
+                    </div>
+                </div>
+                <div class="ha-item" style="background-image: url('https://images.unsplash.com/photo-1559329007-40df8a9345d8?w=800&auto=format&fit=crop');">
+                    <div class="ha-content">
+                        <div class="ha-name">Asian Foods</div>
+                        <button class="ha-btn">See More</button>
+                    </div>
+                </div>
+                <div class="ha-item" style="background-image: url('https://images.unsplash.com/photo-1589308078059-be1415eab4c3?w=800&auto=format&fit=crop');">
+                    <div class="ha-content">
+                        <div class="ha-name">Ancient Ruins</div>
+                        <button class="ha-btn">See More</button>
+                    </div>
+                </div>
+                <div class="ha-item" style="background-image: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&auto=format&fit=crop');">
+                    <div class="ha-content">
+                        <div class="ha-name">Magical Temples</div>
+                        <button class="ha-btn">See More</button>
+                    </div>
+                </div>
+                <div class="ha-item" style="background-image: url('https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=800&auto=format&fit=crop');">
+                    <div class="ha-content">
+                        <div class="ha-name">City Life</div>
+                        <button class="ha-btn">See More</button>
+                    </div>
+                </div>
+                <div class="ha-item" style="background-image: url('https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=800&auto=format&fit=crop');">
+                    <div class="ha-content">
+                        <div class="ha-name">Smile &amp; Culture</div>
+                        <button class="ha-btn">See More</button>
+                    </div>
+                </div>
+                <!-- Arrows overlaid at bottom-left of the active card -->
+    <div class="ha-buttons">
+        <button class="ha-arrow prev" id="haPrev"><i class="fa-solid fa-arrow-left"></i></button>
+        <button class="ha-arrow next" id="haNext"><i class="fa-solid fa-arrow-right"></i></button>
+    </div>
+    </div>
+    </div>
+    </section>  -->
+
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <h3
+                    style="color: #E6B97E; font-family: 'Playfair Display', serif; font-size: 28px; margin-bottom: 24px; font-weight: 700; letter-spacing: 0.5px;">
+                    Open &amp; Hours</h3>
+                <div style="color: #fff; font-size: 15px; line-height: 1.8;">
+                    <div style="margin-bottom: 4px;">123 Coffee Lane, Brewtown</div>
+                    <div style="margin-bottom: 4px;">Mon-Fri: 7am - 7pm</div>
+                    <div style="margin-bottom: 0;">Sat-Sun: 8am - 6pm</div>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>About</h4>
+                <ul>
+                    <li><a href="#">Menu</a></li>
+                    <li><a href="#">Features</a></li>
+                    <li><a href="#">News</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">How we work</a></li>
+                    <li><a href="#">Terms of service</a></li>
+                    <li><a href="#">Pricing</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="#">Akshya Nagar 1st Block 1st Cross, Rammurthy nagar, Bangalore-560016</a></li>
+                    <li><a href="#">Tel: 0123456789</a></li>
+                    <li><a href="#">Gonecoffee@info.com</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Sign-Up Required Modal -->
+    <div id="signup-modal" class="signup-modal-overlay" role="dialog" aria-modal="true"
+        aria-labelledby="signup-modal-title">
+        <div class="signup-modal-box">
+            <button class="signup-modal-close" id="signup-modal-close" aria-label="Close">&times;</button>
+            <div class="signup-modal-icon"></div>
+            <h2 id="signup-modal-title">Create an Account to Order</h2>
+            <p class="signup-modal-desc">You need a free Bean Scene account to place an order. Join us and enjoy
+                exclusive member deals!</p>
+            <div class="signup-modal-actions">
+                <a href="menu/login.html?tab=signup" class="btn-primary signup-modal-cta" id="modal-signup-btn">Sign Up
+                    Free</a>
+                <a href="menu/login.html" class="signup-modal-signin" id="modal-signin-btn">Already have an account?
+                    <strong>Sign In</strong></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <aside class="cart-sidebar" id="cart-sidebar" role="dialog" aria-label="Shopping Cart">
+        <div class="cart-header">
+            <h2><i class="fas fa-shopping-bag"></i> Your Cart</h2>
+            <button class="cart-close-btn" id="cart-close-btn" aria-label="Close Cart">&times;</button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <!-- Items injected by script.js -->
+        </div>
+        <div class="cart-empty" id="cart-empty">
+            <div class="cart-empty-icon"></div>
+            <p>Your cart is empty</p>
+            <small>Add some delicious drinks to get started!</small>
+        </div>
+        <div class="cart-footer" id="cart-footer">
+            <div class="cart-summary">
+                <div class="cart-total-row">
+                    <span>Subtotal</span>
+                    <span id="cart-subtotal">$0.00</span>
+                </div>
+                <div class="cart-total-row cart-total-final">
+                    <span>Total</span>
+                    <span id="cart-total">$0.00</span>
+                </div>
+            </div>
+            <button class="btn-primary cart-checkout-btn" id="cart-checkout-btn">
+                <i class="fas fa-credit-card"></i> Checkout
+            </button>
+            <button class="cart-clear-btn" id="cart-clear-btn">
+                <i class="fas fa-trash"></i> Clear Cart
+            </button>
+        </div>
+    </aside>
+
+    <!-- Mobile / Tablet Navigation Drawer -->
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation">
+        <a href="index.html" class="mobile-nav-link">Home</a>
+        <a href="#menu" class="mobile-nav-link">Menu</a>
+        <a href="menu/about.html" class="mobile-nav-link">About Us</a>
+        <a href="menu/contact.html" class="mobile-nav-link">Contact Us</a>
+        <div class="mobile-nav-auth" id="mobile-nav-auth">
+            <!-- Populated by script.js -->
+        </div>
+    </nav>
+
+    <!-- Product Detail Modal -->
+    <div id="product-modal" class="product-modal-overlay" role="dialog" aria-modal="true"
+        aria-labelledby="product-modal-name">
+        <div class="product-modal-box">
+            <button class="product-modal-close" id="product-modal-close" aria-label="Close">&times;</button>
+            <div class="product-modal-img-wrap">
+                <img id="product-modal-img" src="" alt="">
+            </div>
+            <div class="product-modal-body">
+                <h2 id="product-modal-name"></h2>
+                <p id="product-modal-desc" class="product-modal-desc"></p>
+                <div class="product-modal-footer">
+                    <span class="product-modal-price" id="product-modal-price"></span>
+                    <button class="btn-primary product-modal-order" id="product-modal-order">
+                        <i class="fas fa-shopping-bag"></i> Add to Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

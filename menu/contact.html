@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us – Bean Scene</title>
+    <meta name="description"
+        content="Get in touch with Bean Scene. We'd love to hear from you — questions, feedback, or just to say hello!">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-bg: #FDF8F1;
+            --secondary-bg: #2B1B12;
+            --accent: #E6B97E;
+            --accent-dark: #d4a86d;
+            --text-dark: #2B1B12;
+            --text-light: #6D5D54;
+            --white: #FFFFFF;
+            --bg-dark: #1a0e08;
+            --bg-mid: #2e1a0e;
+            --cream: #f5e6c8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--primary-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--secondary-bg);
+            padding: 18px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--white);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin: 0 15px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 400;
+            transition: color 0.3s;
+            font-size: 15px;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--accent);
+        }
+
+        .nav-btns {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .btn-text {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+            font-size: 14px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .btn-text:hover {
+            color: var(--accent);
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: var(--secondary-bg);
+            padding: 10px 24px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            display: inline-block;
+            transition: background-color 0.3s, transform 0.2s;
+            border: none;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Page Banner */
+        .page-banner {
+            background: linear-gradient(rgba(43, 27, 18, 0.85), rgba(43, 27, 18, 0.85)),
+                url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1400&q=80') center/cover no-repeat;
+            padding: 90px 0 70px;
+            text-align: center;
+            color: var(--white);
+        }
+
+        .page-banner .breadcrumb {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 16px;
+        }
+
+        .page-banner .breadcrumb a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .page-banner h1 {
+            font-size: 52px;
+            margin-bottom: 14px;
+            letter-spacing: 1px;
+        }
+
+        .page-banner p {
+            font-size: 16px;
+            opacity: 0.8;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        /* Contact Layout */
+        .contact-section {
+            padding: 80px 0 100px;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.6fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        /* Info Panel */
+        .contact-info h2 {
+            font-size: 34px;
+            margin-bottom: 14px;
+            color: var(--text-dark);
+        }
+
+        .contact-info>p {
+            color: var(--text-light);
+            font-size: 15px;
+            line-height: 1.8;
+            margin-bottom: 36px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .info-icon {
+            width: 52px;
+            height: 52px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: var(--secondary-bg);
+            flex-shrink: 0;
+            box-shadow: 0 6px 18px rgba(230, 185, 126, 0.3);
+        }
+
+        .info-text h4 {
+            font-size: 16px;
+            margin-bottom: 4px;
+            color: var(--text-dark);
+        }
+
+        .info-text p {
+            font-size: 14px;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        .info-text a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .info-text a:hover {
+            color: var(--accent);
+        }
+
+        /* Social Links */
+        .social-links {
+            display: flex;
+            gap: 12px;
+            margin-top: 36px;
+        }
+
+        .social-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: rgba(230, 185, 126, 0.1);
+            border: 1px solid rgba(230, 185, 126, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            font-size: 17px;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-btn:hover {
+            background: var(--accent);
+            color: var(--secondary-bg);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 18px rgba(230, 185, 126, 0.3);
+        }
+
+        /* Contact Form */
+        .contact-form-card {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 44px 40px;
+            border: 1px solid #F0E6D2;
+            box-shadow: 0 12px 40px rgba(43, 27, 18, 0.07);
+        }
+
+        .contact-form-card h3 {
+            font-size: 26px;
+            margin-bottom: 6px;
+            color: var(--text-dark);
+        }
+
+        .contact-form-card .form-subtitle {
+            color: var(--text-light);
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 13px 16px;
+            border: 1px solid #E8DDD0;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            color: var(--text-dark);
+            background: #FEFAF5;
+            outline: none;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(230, 185, 126, 0.15);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 130px;
+        }
+
+        .form-group select {
+            appearance: none;
+            cursor: pointer;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: #C0B0A0;
+        }
+
+        .form-msg-contact {
+            font-size: 13px;
+            padding: 12px 16px;
+            border-radius: 12px;
+            margin-bottom: 18px;
+            display: none;
+        }
+
+        .form-msg-contact.success {
+            background: rgba(80, 200, 120, 0.12);
+            color: #2e8b57;
+            border: 1px solid rgba(80, 200, 120, 0.25);
+        }
+
+        .form-msg-contact.error {
+            background: rgba(220, 50, 50, 0.1);
+            color: #c0392b;
+            border: 1px solid rgba(220, 50, 50, 0.2);
+        }
+
+        .form-msg-contact.show {
+            display: block;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+            color: var(--secondary-bg);
+            font-family: 'Poppins', sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            border: none;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: transform 0.25s, box-shadow 0.25s;
+            box-shadow: 0 6px 20px rgba(230, 185, 126, 0.3);
+            letter-spacing: 0.3px;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 28px rgba(230, 185, 126, 0.45);
+        }
+
+        /* Map */
+        .map-section {
+            padding-bottom: 80px;
+        }
+
+        .map-wrapper {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 12px 40px rgba(43, 27, 18, 0.1);
+            border: 1px solid #F0E6D2;
+        }
+
+        .map-wrapper iframe {
+            display: block;
+            width: 100%;
+            height: 380px;
+            border: none;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--secondary-bg);
+            color: var(--white);
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 50px;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand p {
+            opacity: 0.7;
+            font-size: 14px;
+            margin-top: 14px;
+        }
+
+        .footer-links h4 {
+            margin-bottom: 24px;
+            font-size: 18px;
+            color: #E6B97E;
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 18px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.85);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 13px;
+            opacity: 0.5;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+
+            .nav-links,
+            .nav-btns {
+                display: none;
+            }
+
+            .page-banner h1 {
+                font-size: 36px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .contact-form-card {
+                padding: 30px 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">Bean Scene</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="drink.html">Menu</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html" class="active">Contact Us</a></li>
+            </ul>
+            <div class="nav-btns" id="navBtns">
+                <a href="login.html" class="btn-text">Sign In</a>
+                <a href="login.html" class="btn-primary">Sign Up</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Page Banner -->
+    <section class="page-banner">
+        <div class="breadcrumb"><a href="../index.html">Home</a> &rsaquo; Contact Us</div>
+        <h1>Contact Us</h1>
+        <p>Have a question or just want to say hello? We'd love to hear from you.</p>
+    </section>
+
+    <!-- Contact Content -->
+    <section class="contact-section">
+        <div class="container">
+            <div class="contact-grid">
+
+                <!-- Left: Info -->
+                <div class="contact-info">
+                    <h2>Let's Chat Over Coffee</h2>
+                    <p>Whether you have a question about our menu, want to make a reservation, or just want to share
+                        your love for coffee — we're always here for you.</p>
+
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div class="info-text">
+                            <h4>Our Location</h4>
+                            <p>Street 26, Pub Street Area,<br>Siem Reap City, Cambodia</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fas fa-phone-alt"></i></div>
+                        <div class="info-text">
+                            <h4>Phone</h4>
+                            <p><a href="tel:+12029182132">+1 202-918-2132</a></p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fas fa-envelope"></i></div>
+                        <div class="info-text">
+                            <h4>Email</h4>
+                            <p><a href="mailto:Gonecoffee@info.com">Gonecoffee@info.com</a></p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fas fa-clock"></i></div>
+                        <div class="info-text">
+                            <h4>Opening Hours</h4>
+                            <p>Mon – Fri: 7:00 AM – 9:00 PM<br>Sat – Sun: 8:00 AM – 10:00 PM</p>
+                        </div>
+                    </div>
+
+                    <div class="social-links">
+                        <a href="#" class="social-btn" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-btn" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-btn" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+
+                <!-- Right: Form -->
+                <div class="contact-form-card">
+                    <h3>Send Us a Message</h3>
+                    <p class="form-subtitle">We'll get back to you within 24 hours ☕</p>
+
+                    <div class="form-msg-contact" id="contactMsg"></div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>First Name</label>
+                            <input type="text" id="cf-firstname" placeholder="John">
+                        </div>
+                        <div class="form-group">
+                            <label>Last Name</label>
+                            <input type="text" id="cf-lastname" placeholder="Doe">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" id="cf-email" placeholder="you@example.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Phone (optional)</label>
+                        <input type="tel" id="cf-phone" placeholder="+1 000-000-0000">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Subject</label>
+                        <select id="cf-subject">
+                            <option value="">Select a topic…</option>
+                            <option>General Enquiry</option>
+                            <option>Menu & Orders</option>
+                            <option>Catering & Events</option>
+                            <option>Feedback</option>
+                            <option>Partnership</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Message</label>
+                        <textarea id="cf-message" placeholder="Write your message here…"></textarea>
+                    </div>
+
+                    <button class="btn-submit" onclick="sendMessage()">
+                        <i class="fas fa-paper-plane" style="margin-right:8px"></i>Send Message
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="map-section">
+        <div class="container">
+            <div class="map-section-header" style="text-align:center; margin-bottom:32px;">
+                <h2
+                    style="font-family:'Playfair Display',serif; font-size:32px; color:var(--text-dark); margin-bottom:10px;">
+                    Find Us in Siem Reap</h2>
+                <p style="color:var(--text-light); font-size:15px;">We're located in the heart of Siem Reap City, near
+                    the iconic Pub Street.</p>
+            </div>
+            <div class="map-wrapper">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d30886.91143798849!2d103.82336!3d13.36179!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3110169a8c91a879%3A0x702dbb1d7e6f6e!2sSiem%20Reap%2C%20Cambodia!5e0!3m2!1sen!2skh!4v1712620000000!5m2!1sen!2skh"
+                    allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                    title="G one Coffee Siem Reap City Location">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <h3
+                    style="color: #E6B97E; font-family: 'Playfair Display', serif; font-size: 28px; margin-bottom: 24px; font-weight: 700; letter-spacing: 0.5px;">
+                    G one &amp; Coffee</h3>
+                <div style="color: #fff; font-size: 15px; line-height: 1.8;">
+                    <div style="margin-bottom: 4px;">Street 26, Pub Street Area, Siem Reap</div>
+                    <div style="margin-bottom: 4px;">Mon-Fri: 7am - 9pm</div>
+                    <div style="margin-bottom: 0;">Sat-Sun: 8am - 10pm</div>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>About</h4>
+                <ul>
+                    <li><a href="drink.html">Menu</a></li>
+                    <li><a href="#">Features</a></li>
+                    <li><a href="#">News</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">How we work</a></li>
+                    <li><a href="#">Terms of service</a></li>
+                    <li><a href="#">Pricing</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="#">Street 26, Pub Street Area, Siem Reap</a></li>
+                    <li><a href="tel:0123456789">0123456789</a></li>
+                    <li><a href="mailto:Gonecoffee@info.com">Gonecoffee@info.com</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom container">
+            <p>&copy; 2026 Bean Scene. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Nav auth state
+        const user = JSON.parse(localStorage.getItem('bs_user') || 'null');
+        if (user) {
+            document.getElementById('navBtns').innerHTML = `
+                <span style="color:rgba(255,255,255,0.8);font-size:14px">Hi, <strong style="color:var(--accent)">${user.name.split(' ')[0]}</strong></span>
+                <button class="btn-primary" onclick="signOut()">Sign Out</button>`;
+        }
+        function signOut() {
+            localStorage.removeItem('bs_user');
+            location.reload();
+        }
+
+        // Contact form submit
+        function sendMessage() {
+            const firstname = document.getElementById('cf-firstname').value.trim();
+            const lastname = document.getElementById('cf-lastname').value.trim();
+            const email = document.getElementById('cf-email').value.trim();
+            const subject = document.getElementById('cf-subject').value;
+            const message = document.getElementById('cf-message').value.trim();
+            const msg = document.getElementById('contactMsg');
+
+            if (!firstname || !lastname || !email || !subject || !message) {
+                msg.textContent = '⚠️ Please fill in all required fields.';
+                msg.className = 'form-msg-contact error show'; return;
+            }
+            if (!/\S+@\S+\.\S+/.test(email)) {
+                msg.textContent = '⚠️ Please enter a valid email address.';
+                msg.className = 'form-msg-contact error show'; return;
+            }
+
+            // Simulate sending
+            msg.textContent = '✅ Thank you, ' + firstname + '! Your message has been sent. We\'ll reply within 24 hours.';
+            msg.className = 'form-msg-contact success show';
+
+            // Clear form
+            ['cf-firstname', 'cf-lastname', 'cf-email', 'cf-phone', 'cf-subject', 'cf-message']
+                .forEach(id => { document.getElementById(id).value = ''; });
+        }
+    </script>
+</body>
+
+</html>
